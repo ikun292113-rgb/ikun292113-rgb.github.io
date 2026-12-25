@@ -1,0 +1,11 @@
+packages:
+  - '.'
+# 跳过每次运行时的 lockfile 联网供应链校验，加快本地启动
+trustLockfile: true
+allowBuilds:
+  esbuild: true
+  workerd: true
+minimumReleaseAgeExclude:
+  - rehype-code-group@2.0.1
+overrides:
+  katex: "^0.19.1"
