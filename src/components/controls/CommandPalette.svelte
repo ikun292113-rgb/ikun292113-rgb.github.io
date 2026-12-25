@@ -28,6 +28,7 @@
 	let query = $state("");
 	let selected = $state(0);
 	let copied = $state(false);
+	let placeholderText = $state("输入命令或搜索文章…");
 	let posts = $state<PostMeta[]>([]);
 	let inputEl = $state<HTMLInputElement | undefined>(undefined);
 	let listEl = $state<HTMLDivElement | undefined>(undefined);
@@ -124,6 +125,21 @@
 	}
 
 	onMount(() => {
+		const hour = new Date().getHours();
+		const hello =
+			hour < 5
+				? "夜深了"
+				: hour < 9
+					? "早上好"
+					: hour < 12
+						? "上午好"
+						: hour < 14
+							? "中午好"
+							: hour < 18
+								? "下午好"
+								: "晚上好";
+		placeholderText = `${hello}，想做点什么？`;
+
 		fetch(withBase("/api/allPostMeta.json"))
 			.then((res) => (res.ok ? res.json() : []))
 			.then((data) => {
@@ -181,7 +197,7 @@
 			onclick={closePalette}
 		></button>
 		<div
-			class="relative mt-[12vh] w-full max-w-xl overflow-hidden rounded-2xl border border-white/60 bg-(--card-bg) shadow-2xl backdrop-blur-2xl backdrop-saturate-150 dark:border-white/10"
+			class="cmdk-pop relative mt-[12vh] w-full max-w-xl overflow-hidden rounded-2xl border border-white/60 bg-(--card-bg) shadow-2xl backdrop-blur-2xl backdrop-saturate-150 dark:border-white/10"
 			role="dialog"
 			aria-modal="true"
 			aria-label="快捷菜单"
@@ -193,7 +209,7 @@
 					bind:value={query}
 					oninput={() => (selected = 0)}
 					type="text"
-					placeholder="输入命令或搜索文章…"
+					placeholder={placeholderText}
 					aria-label="快捷菜单搜索"
 					class="h-12 w-full bg-transparent text-base outline-0 placeholder:text-black/35 dark:placeholder:text-white/35"
 				/>

@@ -1,0 +1,94 @@
+/* ============================================================
+ * 趣味交互（Fun Interactions）
+ * 卡片聚光 / 点击星屑 / 彩带 / 提示条
+ * ============================================================ */
+
+/* 卡片聚光：hover 时高光跟随指针 */
+.card-base {
+	position: relative;
+}
+
+.card-base::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	border-radius: inherit;
+	pointer-events: none;
+	background: radial-gradient(
+		260px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+		var(--spot-color, rgba(255, 255, 255, 0.45)),
+		transparent 70%
+	);
+	opacity: 0;
+	transition: opacity 0.35s ease;
+}
+
+.card-base:hover::after {
+	opacity: 1;
+}
+
+:root.dark {
+	--spot-color: rgba(255, 255, 255, 0.13);
+}
+
+/* 粒子层 */
+.fun-layer {
+	position: fixed;
+	inset: 0;
+	z-index: 9998;
+	pointer-events: none;
+	overflow: hidden;
+}
+
+.fun-particle {
+	position: absolute;
+	display: block;
+	border-radius: 9999px;
+	box-shadow: 0 0 8px rgba(255, 255, 255, 0.55);
+	will-change: transform, opacity;
+}
+
+.fun-confetti {
+	position: absolute;
+	display: block;
+	border-radius: 2px;
+	will-change: transform, opacity;
+}
+
+.fun-toast {
+	position: fixed;
+	left: 50%;
+	bottom: 2rem;
+	transform: translateX(-50%);
+	z-index: 10000;
+	max-width: min(90vw, 24rem);
+	padding: 0.625rem 1.1rem;
+	border-radius: 9999px;
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	background: rgba(24, 28, 48, 0.78);
+	-webkit-backdrop-filter: blur(16px) saturate(160%);
+	backdrop-filter: blur(16px) saturate(160%);
+	color: #fff;
+	font-size: 0.9rem;
+	font-weight: 500;
+	box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.35);
+	animation: fun-toast-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes fun-toast-in {
+	from {
+		opacity: 0;
+		transform: translate(-50%, 14px) scale(0.94);
+	}
+	to {
+		opacity: 1;
+		transform: translate(-50%, 0) scale(1);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.card-base::after {
+		transition: none;
+	}
+}

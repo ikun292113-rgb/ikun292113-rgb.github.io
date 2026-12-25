@@ -1,0 +1,189 @@
+---
+// 趣味交互：玻璃卡片聚光、点击星屑、Konami 彩蛋、标签页标题彩蛋
+---
+
+<script>
+	const reducedMotion = window.matchMedia(
+		"(prefers-reduced-motion: reduce)",
+	).matches;
+
+	/* ---------- 1. 玻璃卡片聚光：高光跟随指针 ---------- */
+	function onPointerMove(e: PointerEvent) {
+		if (e.pointerType === "touch") return;
+		const target = e.target as Element | null;
+		const card = target?.closest
+			? (target.closest(".card-base") as HTMLElement | null)
+			: null;
+		if (!card) return;
+		const rect = card.getBoundingClientRect();
+		card.style.setProperty("--spot-x", `${e.clientX - rect.left}px`);
+		card.style.setProperty("--spot-y", `${e.clientY - rect.top}px`);
+	}
+	window.addEventListener("pointermove", onPointerMove, { passive: true });
+
+	/* ---------- 2. 点击星屑 ---------- */
+	const SPARK_COLORS = [
+		"#7c8cf8",
+		"#4ec5ff",
+		"#ff9ed4",
+		"#86ecd7",
+		"#ffd166",
+		"#ffffff",
+	];
+
+	function getLayer(): HTMLDivElement {
+		let layer = document.querySelector<HTMLDivElement>(".fun-layer");
+		if (!layer) {
+			layer = document.createElement("div");
+			layer.className = "fun-layer";
+			layer.setAttribute("aria-hidden", "true");
+			document.body.appendChild(layer);
+		}
+		return layer;
+	}
+
+	function spawnSparkles(x: number, y: number, count = 9) {
+		if (reducedMotion) return;
+		const layer = getLayer();
+		for (let i = 0; i < count; i++) {
+			const dot = document.createElement("span");
+			dot.className = "fun-particle";
+			const size = 3 + Math.random() * 5;
+			dot.style.width = dot.style.height = `${size}px`;
+			dot.style.left = `${x}px`;
+			dot.style.top = `${y}px`;
+			dot.style.background =
+				SPARK_COLORS[Math.floor(Math.random() * SPARK_COLORS.length)];
+			layer.appendChild(dot);
+
+			const angle = Math.random() * Math.PI * 2;
+			const dist = 18 + Math.random() * 42;
+			const dx = Math.cos(angle) * dist;
+			const dy = Math.sin(angle) * dist;
+			const anim = dot.animate(
+				[
+					{ transform: "translate(-50%, -50%) scale(1)", opacity: 1 },
+					{
+						transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.2)`,
+						opacity: 0,
+					},
+				],
+				{
+					duration: 450 + Math.random() * 300,
+					easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+				},
+			);
+			anim.onfinish = () => dot.remove();
+			setTimeout(() => dot.remove(), 1000);
+		}
+	}
+
+	window.addEventListener("pointerdown", (e) => {
+		if (e.button !== 0) return;
+		spawnSparkles(e.clientX, e.clientY);
+	});
+
+	/* ---------- 3. Konami 秘技彩蛋 ---------- */
+	const KONAMI = [
+		"ArrowUp",
+		"ArrowUp",
+		"ArrowDown",
+		"ArrowDown",
+		"ArrowLeft",
+		"ArrowRight",
+		"ArrowLeft",
+		"ArrowRight",
+		"b",
+		"a",
+	];
+	let konamiPos = 0;
+	let toastTimer: number | undefined;
+
+	function showToast(text: string, duration = 2600) {
+		document.querySelector(".fun-toast")?.remove();
+		const toast = document.createElement("div");
+		toast.className = "fun-toast";
+		toast.textContent = text;
+		document.body.appendChild(toast);
+		window.clearTimeout(toastTimer);
+		toastTimer = window.setTimeout(() => toast.remove(), duration);
+	}
+
+	function spawnConfetti() {
+		if (reducedMotion) return;
+		const layer = getLayer();
+		const width = window.innerWidth;
+		const fall = window.innerHeight + 80;
+		for (let i = 0; i < 130; i++) {
+			const piece = document.createElement("span");
+			piece.className = "fun-confetti";
+			piece.style.background = SPARK_COLORS[i % SPARK_COLORS.length];
+			piece.style.left = `${Math.random() * width}px`;
+			piece.style.top = "-24px";
+			piece.style.width = `${6 + Math.random() * 5}px`;
+			piece.style.height = `${10 + Math.random() * 8}px`;
+			layer.appendChild(piece);
+			const drift = (Math.random() - 0.5) * 300;
+			const rot = 540 + Math.random() * 900;
+			const anim = piece.animate(
+				[
+					{ transform: "translate3d(0, 0, 0) rotate(0deg)", opacity: 1 },
+					{
+						transform: `translate3d(${drift}px, ${fall}px, 0) rotate(${rot}deg)`,
+						opacity: 0.85,
+					},
+				],
+				{
+					duration: 2300 + Math.random() * 1800,
+					delay: Math.random() * 500,
+					easing: "cubic-bezier(0.2, 0.6, 0.4, 1)",
+					fill: "forwards",
+				},
+			);
+			anim.onfinish = () => piece.remove();
+			setTimeout(() => piece.remove(), 5000);
+		}
+	}
+
+	window.addEventListener("keydown", (e) => {
+		const target = e.target as HTMLElement | null;
+		if (
+			target &&
+			(target.tagName === "INPUT" ||
+				target.tagName === "TEXTAREA" ||
+				target.isContentEditable)
+		) {
+			konamiPos = 0;
+			return;
+		}
+		const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+		if (key === KONAMI[konamiPos]) {
+			konamiPos++;
+			if (konamiPos === KONAMI.length) {
+				konamiPos = 0;
+				spawnConfetti();
+				showToast("你发现了隐藏彩蛋！", 3200);
+			}
+		} else {
+			konamiPos = key === KONAMI[0] ? 1 : 0;
+		}
+	});
+
+	/* ---------- 4. 标签页标题彩蛋 ---------- */
+	const AWAY_TITLES = [
+		"别走呀～ 我在这儿等你",
+		"喝口水，回来再看",
+		"页面还开着呢，回来看我一眼",
+	];
+	let savedTitle = "";
+	document.addEventListener("visibilitychange", () => {
+		if (document.hidden) {
+			savedTitle = document.title;
+			document.title =
+				AWAY_TITLES[Math.floor(Math.random() * AWAY_TITLES.length)];
+		} else if (savedTitle) {
+			document.title = savedTitle;
+			savedTitle = "";
+		}
+	});
+</script>
