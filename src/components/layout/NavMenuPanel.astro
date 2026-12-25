@@ -83,6 +83,13 @@ const navTitle = siteConfig.navbar.title || siteConfig.title;
                     )}
                 </div>
             ))}
+            <div class="mobile-menu-item-root">
+                <button type="button" class="mobile-menu-item" data-open-command-palette>
+                    <Icon name="material-symbols:keyboard-command-key" class="mobile-menu-item-icon" />
+                    <span class="mobile-menu-item-label">快捷菜单</span>
+                    <span class="ml-auto text-xs font-mono opacity-60">⌘K</span>
+                </button>
+            </div>
         </nav>
     </aside>
     </div>

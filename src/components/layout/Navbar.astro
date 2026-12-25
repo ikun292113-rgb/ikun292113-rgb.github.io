@@ -204,6 +204,16 @@ const logoVariants = await Promise.all(
                 <Search
                     client:load
                 />
+                <button
+                    type="button"
+                    data-open-command-palette
+                    aria-label="快捷菜单"
+                    title="快捷菜单 (Ctrl/⌘ + K)"
+                    class="hidden lg:flex btn-plain scale-animation items-center justify-center gap-0.5 rounded-lg h-11 px-2.5 active:scale-90"
+                >
+                    <Icon name="material-symbols:keyboard-command-key" class="text-[1.1rem]" />
+                    <span class="text-xs font-medium opacity-70">K</span>
+                </button>
                 {musicPlayerConfig.showInNavbar && (
                     <button aria-label={i18n(I18nKey.music)} aria-controls="music-nav-panel" aria-expanded="false" class="btn-plain scale-animation rounded-lg h-11 w-11 active:scale-90" id="music-player-switch">
                         <Icon name="material-symbols:music-note-rounded" class="text-[1.25rem]"></Icon>

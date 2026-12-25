@@ -13,6 +13,7 @@ import MusicPlayerView from "@components/features/MusicPlayerView.astro";
 import SakuraEffect from "@components/features/SakuraEffect.astro";
 import WavesEffect from "@components/features/WavesEffect.astro";
 import ConfigCarrier from "@components/layout/ConfigCarrier.astro";
+import CommandPalette from "@/components/controls/CommandPalette.svelte";
 import BrowserChrome from "@/components/layout/BrowserChrome.astro";
 
 import {
@@ -562,6 +563,9 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
     <ConfigCarrier />
     <MusicManager />
     <slot />
+
+    <!-- 快捷菜单（Ctrl / ⌘ + K） -->
+    <CommandPalette client:load />
 
     <!-- 播放器视图脚本：必须在 <slot /> 之后（解析到它时所有 widget 的 DOM 要已存在），
          且在 MusicManager 之后（swup 重跑按文档顺序，window.__fireflyMusic 得先就位） -->
