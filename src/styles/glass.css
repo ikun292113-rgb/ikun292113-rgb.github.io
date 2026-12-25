@@ -6,20 +6,22 @@
  * ============================================================ */
 
 :root {
-	--glass-blur: 20px;
-	--glass-saturate: 180%;
-	--glass-bg: rgba(255, 255, 255, 0.5);
-	--glass-bg-strong: rgba(255, 255, 255, 0.68);
-	--glass-border: rgba(255, 255, 255, 0.68);
-	--glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+	--glass-blur: 32px;
+	--glass-saturate: 220%;
+	--glass-bg: rgba(255, 255, 255, 0.34);
+	--glass-bg-strong: rgba(255, 255, 255, 0.56);
+	--glass-border: rgba(255, 255, 255, 0.85);
+	--glass-highlight:
+		inset 0 1px 0 rgba(255, 255, 255, 0.95),
+		inset 0 0 0 1px rgba(255, 255, 255, 0.22);
 	--glass-shadow:
-		0 14px 34px -14px rgba(45, 52, 130, 0.26),
-		0 2px 8px rgba(45, 52, 130, 0.06);
+		0 20px 48px -18px rgba(45, 52, 130, 0.32),
+		0 4px 12px rgba(45, 52, 130, 0.08);
 	--glass-sheen: linear-gradient(
 		135deg,
-		rgba(255, 255, 255, 0.42) 0%,
-		rgba(255, 255, 255, 0.12) 36%,
-		rgba(255, 255, 255, 0) 60%
+		rgba(255, 255, 255, 0.6) 0%,
+		rgba(255, 255, 255, 0.2) 38%,
+		rgba(255, 255, 255, 0) 62%
 	);
 
 	/* 玻璃卡片底色（覆盖 variables.styl 的 --card-bg） */
@@ -27,36 +29,38 @@
 }
 
 :root.dark {
-	--glass-bg: rgba(36, 40, 60, 0.52);
-	--glass-bg-strong: rgba(34, 38, 58, 0.7);
-	--glass-border: rgba(255, 255, 255, 0.13);
-	--glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+	--glass-bg: rgba(36, 40, 60, 0.34);
+	--glass-bg-strong: rgba(34, 38, 58, 0.58);
+	--glass-border: rgba(255, 255, 255, 0.22);
+	--glass-highlight:
+		inset 0 1px 0 rgba(255, 255, 255, 0.22),
+		inset 0 0 0 1px rgba(255, 255, 255, 0.06);
 	--glass-shadow:
-		0 16px 40px -16px rgba(0, 0, 0, 0.62),
-		0 2px 8px rgba(0, 0, 0, 0.3);
+		0 22px 52px -18px rgba(0, 0, 0, 0.7),
+		0 4px 12px rgba(0, 0, 0, 0.35);
 	--glass-sheen: linear-gradient(
 		135deg,
-		rgba(255, 255, 255, 0.09) 0%,
-		rgba(255, 255, 255, 0.02) 36%,
-		rgba(255, 255, 255, 0) 60%
+		rgba(255, 255, 255, 0.16) 0%,
+		rgba(255, 255, 255, 0.05) 38%,
+		rgba(255, 255, 255, 0) 62%
 	);
 }
 
 /* 页面环境光：在内容背后铺一层柔和色彩，供玻璃卡片折射/透出 */
 html {
 	background-image:
-		radial-gradient(58rem 40rem at 88% -8%, oklch(0.84 0.085 235 / 0.5), transparent 65%),
-		radial-gradient(50rem 38rem at 2% 24%, oklch(0.86 0.075 292 / 0.45), transparent 65%),
-		radial-gradient(54rem 38rem at 86% 82%, oklch(0.9 0.06 332 / 0.3), transparent 65%),
-		radial-gradient(46rem 34rem at 12% 96%, oklch(0.9 0.055 200 / 0.3), transparent 65%);
+		radial-gradient(60rem 42rem at 88% -8%, oklch(0.82 0.12 235 / 0.75), transparent 66%),
+		radial-gradient(52rem 40rem at 0% 22%, oklch(0.82 0.11 292 / 0.7), transparent 66%),
+		radial-gradient(56rem 40rem at 86% 80%, oklch(0.86 0.1 332 / 0.5), transparent 66%),
+		radial-gradient(48rem 36rem at 10% 96%, oklch(0.86 0.09 195 / 0.5), transparent 66%);
 	background-attachment: fixed;
 }
 
 html.dark {
 	background-image:
-		radial-gradient(58rem 40rem at 88% -8%, oklch(0.34 0.08 240 / 0.45), transparent 65%),
-		radial-gradient(50rem 38rem at 2% 24%, oklch(0.32 0.08 292 / 0.4), transparent 65%),
-		radial-gradient(54rem 38rem at 86% 82%, oklch(0.32 0.07 332 / 0.28), transparent 65%);
+		radial-gradient(60rem 42rem at 88% -8%, oklch(0.38 0.11 240 / 0.7), transparent 66%),
+		radial-gradient(52rem 40rem at 0% 22%, oklch(0.36 0.11 292 / 0.6), transparent 66%),
+		radial-gradient(56rem 40rem at 86% 80%, oklch(0.36 0.09 332 / 0.45), transparent 66%);
 	background-attachment: fixed;
 }
 
