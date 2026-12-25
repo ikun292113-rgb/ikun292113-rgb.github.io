@@ -47,8 +47,8 @@ export const siteConfig: SiteConfig = {
 	// 站点副标题
 	subtitle: "记录 · 分享",
 
-	// 站点 URL（部署后记得改成自己的域名，例如 https://your-domain.com）
-	site_url: "https://ikun-blog.pages.dev",
+	// 站点 URL
+	site_url: "https://ikun292113-rgb.github.io",
 
 	// 站点描述
 	description: "IKUN Blog —— 记录学习、技术与生活的个人博客。",
