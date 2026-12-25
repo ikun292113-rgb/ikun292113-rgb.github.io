@@ -35,16 +35,13 @@ pnpm new-post my-post-name
 
 ## 部署
 
-推荐 **Cloudflare Pages**：连接 GitHub 仓库后填写
+推送到 `main` 分支会自动触发 `.github/workflows/deploy.yml`，构建并发布到 GitHub Pages：
 
-- 框架预设：Astro
-- 构建命令：`pnpm run build`
-- 输出目录：`dist`
-- 安装命令：`pnpm install`
+- 站点地址：https://ikun292113-rgb.github.io/
+- 仓库需保持命名为 `ikun292113-rgb.github.io`（GitHub Pages 用户站点）
+- 仓库 Settings → Pages 的 Source 为 GitHub Actions
 
-部署后把 `src/config/siteConfig.ts` 中的 `site_url` 改成实际域名。
-
-也可以使用仓库内置的 GitHub Pages 工作流（`.github/workflows/deploy.yml`，推送到 `main` 分支触发），或部署到 Vercel（已附 `vercel.json`）。
+也可以手动部署到 Cloudflare Workers：`pnpm build && pnpm exec wrangler deploy`。
 
 ## 致谢
 
