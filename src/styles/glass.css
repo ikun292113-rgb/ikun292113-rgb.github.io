@@ -1,0 +1,92 @@
+/* ============================================================
+ * 高级玻璃材质 (Glass Material)
+ * 覆盖卡片 / 浮层 / 下拉面板的底色、描边、高光与阴影，
+ * 并在页面背景铺一层柔和环境光，让玻璃有可折射的颜色。
+ * 该文件必须在 main.css 与 variables.styl 之后引入。
+ * ============================================================ */
+
+:root {
+	--glass-blur: 20px;
+	--glass-saturate: 180%;
+	--glass-bg: rgba(255, 255, 255, 0.5);
+	--glass-bg-strong: rgba(255, 255, 255, 0.68);
+	--glass-border: rgba(255, 255, 255, 0.68);
+	--glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+	--glass-shadow:
+		0 14px 34px -14px rgba(45, 52, 130, 0.26),
+		0 2px 8px rgba(45, 52, 130, 0.06);
+	--glass-sheen: linear-gradient(
+		135deg,
+		rgba(255, 255, 255, 0.42) 0%,
+		rgba(255, 255, 255, 0.12) 36%,
+		rgba(255, 255, 255, 0) 60%
+	);
+
+	/* 玻璃卡片底色（覆盖 variables.styl 的 --card-bg） */
+	--card-bg: var(--glass-bg);
+}
+
+:root.dark {
+	--glass-bg: rgba(36, 40, 60, 0.52);
+	--glass-bg-strong: rgba(34, 38, 58, 0.7);
+	--glass-border: rgba(255, 255, 255, 0.13);
+	--glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+	--glass-shadow:
+		0 16px 40px -16px rgba(0, 0, 0, 0.62),
+		0 2px 8px rgba(0, 0, 0, 0.3);
+	--glass-sheen: linear-gradient(
+		135deg,
+		rgba(255, 255, 255, 0.09) 0%,
+		rgba(255, 255, 255, 0.02) 36%,
+		rgba(255, 255, 255, 0) 60%
+	);
+}
+
+/* 页面环境光：在内容背后铺一层柔和色彩，供玻璃卡片折射/透出 */
+html {
+	background-image:
+		radial-gradient(58rem 40rem at 88% -8%, oklch(0.84 0.085 235 / 0.5), transparent 65%),
+		radial-gradient(50rem 38rem at 2% 24%, oklch(0.86 0.075 292 / 0.45), transparent 65%),
+		radial-gradient(54rem 38rem at 86% 82%, oklch(0.9 0.06 332 / 0.3), transparent 65%),
+		radial-gradient(46rem 34rem at 12% 96%, oklch(0.9 0.055 200 / 0.3), transparent 65%);
+	background-attachment: fixed;
+}
+
+html.dark {
+	background-image:
+		radial-gradient(58rem 40rem at 88% -8%, oklch(0.34 0.08 240 / 0.45), transparent 65%),
+		radial-gradient(50rem 38rem at 2% 24%, oklch(0.32 0.08 292 / 0.4), transparent 65%),
+		radial-gradient(54rem 38rem at 86% 82%, oklch(0.32 0.07 332 / 0.28), transparent 65%);
+	background-attachment: fixed;
+}
+
+/* 玻璃表面：卡片 / 浮层 / 卡片按钮 / 下拉面板 */
+.card-base,
+.float-panel,
+.btn-card,
+.dropdown-content {
+	background-color: var(--glass-bg);
+	background-image: var(--glass-sheen);
+	-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+	backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+	border: 1px solid var(--glass-border);
+	box-shadow: var(--glass-highlight), var(--glass-shadow);
+}
+
+.float-panel,
+.dropdown-content {
+	background-color: var(--glass-bg-strong);
+}
+
+/* 覆盖「卡片边框和阴影」开关下主题自带的边框/阴影 */
+.enable-card-border .card-base,
+.enable-card-border .card-base-transparent,
+.enable-card-border .btn-card {
+	border-color: var(--glass-border);
+	box-shadow: var(--glass-highlight), var(--glass-shadow);
+}
+
+/* 半透明壁纸模式（overlay / fullscreen）下同样保持玻璃质感 */
+.wallpaper-transparent .card-base {
+	background-color: var(--glass-bg) !important;
+}

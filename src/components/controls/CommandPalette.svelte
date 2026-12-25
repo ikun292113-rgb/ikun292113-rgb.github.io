@@ -181,7 +181,7 @@
 			onclick={closePalette}
 		></button>
 		<div
-			class="relative mt-[12vh] w-full max-w-xl overflow-hidden rounded-2xl border border-black/10 bg-(--card-bg) shadow-2xl dark:border-white/10"
+			class="relative mt-[12vh] w-full max-w-xl overflow-hidden rounded-2xl border border-white/60 bg-(--card-bg) shadow-2xl backdrop-blur-2xl backdrop-saturate-150 dark:border-white/10"
 			role="dialog"
 			aria-modal="true"
 			aria-label="快捷菜单"
